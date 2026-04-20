@@ -1,0 +1,73 @@
+name: Build and Deploy
+on:
+  push:
+    branches:
+      - main
+env:
+  REGISTRY: djangopostginxacr.azurecr.io
+  RESOURCE_GROUP: my-django-rg
+  CONTAINERAPP_ENV: dj-env
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Log in to the Azure Container Registry  
+        uses: azure/login-action@v1
+        with:
+          registry-url: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v2
+        with:
+          context: .
+          push: true
+          tags: ${{ env.REGISTRY }}/django-app:latest
+      - name : Build and push nginx image
+        uses: docker/build-push-action@v2
+        with:
+          context: ./nginx
+          push: true
+          tags: ${{ env.REGISTRY }}/nginx:latest
+      - name: Log in to Azure CLI
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Deploy Postgres
+        uses: azure/containerapp-deploy-action@v1
+        with:
+          resource-group: ${{ env.RESOURCE_GROUP }}
+          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
+          containerAppName: postgres
+          imageToDeploy: postgres:14.22-trixie
+          environmentVariables: |
+            POSTGRES_USER=${{secrets.POSTGRES_USER}}
+            POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
+            POSTGRES_DB=${{secrets.POSTGRES_DB}}
+      - name: Deploy Django
+        uses: azure/containerapp-deploy-action@v1
+        with:
+          resource-group: ${{ env.RESOURCE_GROUP }}
+          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
+          containerAppName: django-app
+          imageToDeploy: ${{ env.REGISTRY }}/django-app:latest
+          environmentVariables: |
+            SECRET_KEY=${{secrets.SECRET_KEY}}
+            POSTGRES_USER=${{secrets.POSTGRES_USER}}
+            POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
+            POSTGRES_DB=${{secrets.POSTGRES_DB}}
+            POSTGRES_HOST=postgres
+            POSTGRES_PORT=5432
+            ALLOWED_HOSTS=${{secrets.ALLOWED_HOSTS}}
+      - name: Deploy nginx 
+        uses: azure/containerapp-deploy-action@v1
+        with:
+          resource-group: ${{ env.RESOURCE_GROUP }}
+          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
+          containerAppName: nginx
+          imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
+          ingressEnabled: true
+          ingressTargetPort: 80
+          
