@@ -48,11 +48,10 @@ jobs:
           containerAppName: postgres
           imageToDeploy: postgres:14.22-trixie
           ingressEnabled: false
-          targetPort: 5432
           environmentVariables: |
-            POSTGRES_USER=${{secrets.POSTGRES_USER}}
-            POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
-            POSTGRES_DB=${{secrets.POSTGRES_DB}}
+            POSTGRES_USER=${{ secrets.POSTGRES_USER }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+            POSTGRES_DB=${{ secrets.POSTGRES_DB }}
       - name: Deploy Django
         uses: azure/container-apps-deploy-action@v1
         with:
@@ -64,11 +63,11 @@ jobs:
           registryUsername: ${{ secrets.REGISTRY_USERNAME }}
           registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
           environmentVariables: |
-            SECRET_KEY=${{secrets.SECRET_KEY}}
-            ALLOWED_HOSTS=${{secrets.ALLOWED_HOSTS}}
-            POSTGRES_DB=${{secrets.POSTGRES_DB}}
-            POSTGRES_USER=${{secrets.POSTGRES_USER}}
-            POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
+            SECRET_KEY=${{ secrets.SECRET_KEY }}
+            ALLOWED_HOSTS=${{ secrets.ALLOWED_HOSTS }}
+            POSTGRES_DB=${{ secrets.POSTGRES_DB }}
+            POSTGRES_USER=${{ secrets.POSTGRES_USER }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
             POSTGRES_HOST=postgres
             POSTGRES_PORT=5432
       - name: Deploy nginx 
