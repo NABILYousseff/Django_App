@@ -60,6 +60,9 @@ jobs:
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: django-app
           imageToDeploy: ${{ env.REGISTRY }}/django-app:latest
+          registryUrl: ${{ env.REGISTRY }}
+          registryUsername: ${{ secrets.REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
           environmentVariables: |
             SECRET_KEY=${{secrets.SECRET_KEY}}
             POSTGRES_USER=${{secrets.POSTGRES_USER}}
@@ -77,4 +80,7 @@ jobs:
           imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
           ingressEnabled: true
           targetPort: 80
+          registryUrl: ${{ env.REGISTRY }}
+          registryUsername: ${{ secrets.REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
           
