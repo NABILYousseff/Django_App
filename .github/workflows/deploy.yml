@@ -16,7 +16,7 @@ jobs:
       - name: Log in to the Azure Container Registry  
         uses: azure/docker-login@v1
         with:
-          registry: ${{ env.REGISTRY }}
+          login-server: ${{ env.REGISTRY }}
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
       - name: Log in to Docker Hub
