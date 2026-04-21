@@ -14,7 +14,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v2
       - name: Log in to the Azure Container Registry  
-        uses: azure/login-action@v1
+        uses: docker/login-action@v1
         with:
           registry-url: ${{ env.REGISTRY }}
           username: ${{ secrets.REGISTRY_USERNAME }}
@@ -36,7 +36,7 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: Deploy Postgres
-        uses: azure/containerapp-deploy-action@v1
+        uses: azure/container-apps-deploy-action@v1
         with:
           resource-group: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
@@ -47,7 +47,7 @@ jobs:
             POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
             POSTGRES_DB=${{secrets.POSTGRES_DB}}
       - name: Deploy Django
-        uses: azure/containerapp-deploy-action@v1
+        uses: azure/container-apps-deploy-action@v1
         with:
           resource-group: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
@@ -69,5 +69,5 @@ jobs:
           containerAppName: nginx
           imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
           ingressEnabled: true
-          ingressTargetPort: 80
+          targetPort: 80
           
