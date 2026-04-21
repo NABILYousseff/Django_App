@@ -62,7 +62,7 @@ jobs:
             POSTGRES_PORT=5432
             ALLOWED_HOSTS=${{secrets.ALLOWED_HOSTS}}
       - name: Deploy nginx 
-        uses: azure/containerapp-deploy-action@v1
+        uses: azure/container-apps-deploy-action@v1
         with:
           resource-group: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
