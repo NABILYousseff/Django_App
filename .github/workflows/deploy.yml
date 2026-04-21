@@ -56,7 +56,7 @@ jobs:
       - name: Deploy Django
         uses: azure/container-apps-deploy-action@v1
         with:
-          resource-group: ${{ env.RESOURCE_GROUP }}
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: django-app
           imageToDeploy: ${{ env.REGISTRY }}/django-app:latest
@@ -71,7 +71,7 @@ jobs:
       - name: Deploy nginx 
         uses: azure/container-apps-deploy-action@v1
         with:
-          resource-group: ${{ env.RESOURCE_GROUP }}
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: nginx
           imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
