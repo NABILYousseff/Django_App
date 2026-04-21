@@ -6,7 +6,7 @@ on:
 env:
   REGISTRY: djangopostginxacr.azurecr.io
   RESOURCE_GROUP: my-django-rg
-  CONTAINERAPP_ENV: dj-env
+  CONTAINERAPP_ENV: django-env
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
