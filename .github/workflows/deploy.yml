@@ -65,12 +65,12 @@ jobs:
           registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
           environmentVariables: |
             SECRET_KEY=${{secrets.SECRET_KEY}}
+            ALLOWED_HOSTS=${{secrets.ALLOWED_HOSTS}}
+            POSTGRES_DB=${{secrets.POSTGRES_DB}}
             POSTGRES_USER=${{secrets.POSTGRES_USER}}
             POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
-            POSTGRES_DB=${{secrets.POSTGRES_DB}}
             POSTGRES_HOST=postgres
             POSTGRES_PORT=5432
-            ALLOWED_HOSTS=${{secrets.ALLOWED_HOSTS}}
       - name: Deploy nginx 
         uses: azure/container-apps-deploy-action@v1
         with:

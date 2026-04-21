@@ -91,7 +91,7 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
     'default' :{
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME' : get_env('POSTGRES_DB'),
+            'NAME' : get_env("POSTGRES_DB"),
             'USER' : get_env("POSTGRES_USER" ),
             'PASSWORD': get_env("POSTGRES_PASSWORD"),
             'HOST': get_env("POSTGRES_HOST" ),
