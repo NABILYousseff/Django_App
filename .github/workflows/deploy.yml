@@ -43,7 +43,7 @@ jobs:
       - name: Deploy Postgres
         uses: azure/container-apps-deploy-action@v1
         with:
-          resource-group: ${{ env.RESOURCE_GROUP }}
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: postgres
           imageToDeploy: postgres:14.22-trixie
