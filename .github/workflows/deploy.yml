@@ -47,6 +47,8 @@ jobs:
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: postgres
           imageToDeploy: postgres:14.22-trixie
+          ingressEnabled: false
+          targetPort: 5432
           environmentVariables: |
             POSTGRES_USER=${{secrets.POSTGRES_USER}}
             POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
