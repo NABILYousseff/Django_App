@@ -47,7 +47,9 @@ jobs:
           containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: postgres
           imageToDeploy: postgres:14.22-trixie
-          ingressEnabled: false
+          ingressEnabled: true
+          ingress: internal
+          targetPort: 5432
           environmentVariables: "POSTGRES_USER=${{ secrets.POSTGRES_USER }} POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} POSTGRES_DB=${{ secrets.POSTGRES_DB }}"
       - name: Deploy Django
         uses: azure/container-apps-deploy-action@v1
