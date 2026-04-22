@@ -50,6 +50,7 @@ jobs:
           ingressEnabled: true
           ingress: internal
           targetPort: 5432
+          transport : tcp
           environmentVariables: "POSTGRES_USER=${{ secrets.POSTGRES_USER }} POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} POSTGRES_DB=${{ secrets.POSTGRES_DB }}"
       - name: Deploy Django
         uses: azure/container-apps-deploy-action@v1
