@@ -45,6 +45,14 @@ jobs:
           cat > containerapp.yaml << EOF
           properties:
             environmentId: /subscriptions/9c7c424e-a594-403c-9dea-d7ee77e42b1c/resourceGroups/my-django-rg/providers/Microsoft.App/managedEnvironments/django-env
+            configuration:
+              registries:
+                - server: ${{ env.REGISTRY }}
+                  username: ${{ secrets.REGISTRY_USERNAME }}
+                  passwordSecretRef: registry-password
+              secrets:
+                - name: registry-password
+                  value: ${{ secrets.REGISTRY_PASSWORD }}
             template:
               containers:
                 - name: django
