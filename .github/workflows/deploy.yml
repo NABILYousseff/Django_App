@@ -47,7 +47,7 @@ jobs:
             environmentId: /subscriptions/9c7c424e-a594-403c-9dea-d7ee77e42b1c/resourceGroups/my-django-rg/providers/Microsoft.App/managedEnvironments/django-env
             configuration:
               ingress:
-                external: false
+                type: internal
                 targetPort: 8000
                 transport: http
               registries:
