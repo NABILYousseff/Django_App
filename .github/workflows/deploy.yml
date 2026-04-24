@@ -58,7 +58,7 @@ jobs:
                 - name: registry-password
                   value: ${{ secrets.REGISTRY_PASSWORD }}
             template:
-              scaling:
+              scale:
                 minReplicas: 1
                 maxReplicas: 1
               containers:
