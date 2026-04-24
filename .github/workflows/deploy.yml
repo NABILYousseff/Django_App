@@ -40,30 +40,43 @@ jobs:
         uses: azure/login@v1
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
-      - name: Deploy Postgres
+      - name: Generate containerapp.yaml
+        run: |
+          cat > containerapp.yaml << EOF
+          properties:
+            template:
+              containers:
+                - name: django
+                  image: djangopostginxacr.azurecr.io/django-app:latest
+                  env:
+                    - name: POSTGRES_HOST
+                      value: localhost
+                    - name: POSTGRES_DB
+                      value: ${{ secrets.POSTGRES_DB }}
+                    - name: POSTGRES_USER
+                      value: ${{ secrets.POSTGRES_USER }}
+                    - name: POSTGRES_PASSWORD
+                      value: ${{ secrets.POSTGRES_PASSWORD }}
+                    - name: SECRET_KEY
+                      value: ${{ secrets.SECRET_KEY }}
+                    - name: ALLOWED_HOSTS
+                      value: ${{ secrets.ALLOWED_HOSTS }}
+                - name: postgres
+                  image: postgres:14.22-trixie
+                  env:
+                    - name: POSTGRES_DB
+                      value: ${{ secrets.POSTGRES_DB }}
+                    - name: POSTGRES_USER
+                      value: ${{ secrets.POSTGRES_USER }}
+                    - name: POSTGRES_PASSWORD
+                      value: ${{ secrets.POSTGRES_PASSWORD }}
+          EOF
+      - name: Deploy Django + Postgres
         uses: azure/container-apps-deploy-action@v1
         with:
           resourceGroup: ${{ env.RESOURCE_GROUP }}
-          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
-          containerAppName: postgres
-          imageToDeploy: postgres:14.22-trixie
-          ingressEnabled: true
-          ingress: internal
-          targetPort: 5432
-          transport : tcp
-          environmentVariables: "POSTGRES_USER=${{ secrets.POSTGRES_USER }} POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} POSTGRES_DB=${{ secrets.POSTGRES_DB }}"
-      - name: Deploy Django
-        uses: azure/container-apps-deploy-action@v1
-        with:
-          resourceGroup: ${{ env.RESOURCE_GROUP }}
-          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
           containerAppName: django-app
-          imageToDeploy: ${{ env.REGISTRY }}/django-app:latest
-          registryUrl: ${{ env.REGISTRY }}
-          registryUsername: ${{ secrets.REGISTRY_USERNAME }}
-          registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
-          environmentVariables: "SECRET_KEY=${{ secrets.SECRET_KEY }} ALLOWED_HOSTS=${{ secrets.ALLOWED_HOSTS }} POSTGRES_DB=${{ secrets.POSTGRES_DB }} POSTGRES_USER=${{ secrets.POSTGRES_USER }} POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} POSTGRES_HOST=postgres POSTGRES_PORT=5432"
-            
+          yamlConfigPath: containerapp.yaml
       - name: Deploy nginx 
         uses: azure/container-apps-deploy-action@v1
         with:
