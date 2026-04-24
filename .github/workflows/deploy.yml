@@ -50,6 +50,7 @@ jobs:
                 external: false
                 targetPort: 8000
                 transport: http
+                allowInsecure: true
               registries:
                 - server: ${{ env.REGISTRY }}
                   username: ${{ secrets.REGISTRY_USERNAME }}
