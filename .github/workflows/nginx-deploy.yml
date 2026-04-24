@@ -1,0 +1,35 @@
+name: Deploy Nginx
+
+on:
+  workflow_run:
+    workflows: ["Build and Deploy"]
+    types:
+      - completed
+
+env:
+  REGISTRY: djangopostginxacr.azurecr.io
+  RESOURCE_GROUP: my-django-rg
+  CONTAINERAPP_ENV: django-env
+
+jobs:
+  deploy-nginx:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy Nginx
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
+          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
+          containerAppName: nginx
+          imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
+          ingressEnabled: true
+          targetPort: 80
+          registryUrl: ${{ env.REGISTRY }}
+          registryUsername: ${{ secrets.REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.REGISTRY_PASSWORD }}

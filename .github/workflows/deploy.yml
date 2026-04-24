@@ -88,16 +88,4 @@ jobs:
           resourceGroup: ${{ env.RESOURCE_GROUP }}
           containerAppName: django-app
           yamlConfigPath: containerapp.yaml
-      - name: Deploy nginx 
-        uses: azure/container-apps-deploy-action@v1
-        with:
-          resourceGroup: ${{ env.RESOURCE_GROUP }}
-          containerAppEnvironment: ${{ env.CONTAINERAPP_ENV }}
-          containerAppName: nginx
-          imageToDeploy: ${{ env.REGISTRY }}/nginx:latest
-          ingressEnabled: true
-          targetPort: 80
-          registryUrl: ${{ env.REGISTRY }}
-          registryUsername: ${{ secrets.REGISTRY_USERNAME }}
-          registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
-          
+      
