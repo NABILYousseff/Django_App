@@ -33,3 +33,9 @@ jobs:
           registryUrl: ${{ env.REGISTRY }}
           registryUsername: ${{ secrets.REGISTRY_USERNAME }}
           registryPassword: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Set min replicas for nginx
+        run: |
+          az containerapp update \
+          --name nginx \
+          --resource-group ${{ env.RESOURCE_GROUP }} \
+          --min-replicas 1

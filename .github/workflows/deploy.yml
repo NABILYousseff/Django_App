@@ -92,4 +92,9 @@ jobs:
           resourceGroup: ${{ env.RESOURCE_GROUP }}
           containerAppName: django-app
           yamlConfigPath: containerapp.yaml
-      
+      - name: Set min replicas for django-app
+        run: |
+          az containerapp update \
+          --name django-app \
+          --resource-group ${{ env.RESOURCE_GROUP }} \
+          --min-replicas 1
