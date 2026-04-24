@@ -60,6 +60,8 @@ jobs:
                   env:
                     - name: POSTGRES_HOST
                       value: localhost
+                    - name: POSTGRES_PORT
+                      value: 5432
                     - name: POSTGRES_DB
                       value: ${{ secrets.POSTGRES_DB }}
                     - name: POSTGRES_USER
