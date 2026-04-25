@@ -76,7 +76,7 @@ jobs:
                     - name: SECRET_KEY
                       value: ${{ secrets.SECRET_KEY }}
                     - name: ALLOWED_HOSTS
-                      value: ${{ secrets.ALLOWED_HOSTS }}
+                      value: "*"
                 - name: postgres
                   image: postgres:14.22-trixie
                   env:
